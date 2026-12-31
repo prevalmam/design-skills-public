@@ -54,3 +54,7 @@ python -B technical-table-design/scripts/validate_table.py tool.html -o table-re
 ## 配布前の確認
 
 初版・修正版ともに[検査と配布の手順](html-tool-design/REVIEW.md)を実施します。
+
+## ライセンス
+
+[Apache License 2.0](LICENSE) の下で公開します。
