@@ -1,0 +1,340 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="ui-mode" content="light"><meta name="ui-rules-version" content="0.1.0">
+<meta name="ui-min-width" content="640"><meta name="ui-min-height" content="480">
+<title>状態遷移表の例</title>
+<style id="design-tokens">:root {
+  --color-white: #FFFFFF;
+  --color-black: #1A202C;
+  --color-gray: #737373;
+  --color-yellow: #F5C400;
+  --color-orange: #C04E00;
+  --color-red: #C62828;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-32: 32px;
+  --font-body: system-ui, sans-serif;
+  --font-mono: monospace;
+  --font-size-small: 12px;
+  --font-size-medium: 14px;
+  --font-size-large: 20px;
+  --ui-table-line: 1px;
+}
+</style>
+<style id="tool-style">
+body{margin:var(--space-16);font-family:var(--font-body);font-size:var(--font-size-medium);color:var(--color-black);background:var(--color-white)}
+main{overflow:auto;max-height:90vh}
+h1{font-size:var(--font-size-large)}
+#initial{font-family:var(--font-mono)}
+section{max-width:40em;overflow:auto}
+:where(table,[role="grid"])[data-table-type] {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  table-layout: auto;
+}
+:where(table,[role="grid"])[data-table-type] :is(th,td,[role="columnheader"],[role="rowheader"],[role="gridcell"]) {
+  padding: var(--space-8);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+:where(table,[role="grid"])[data-table-type] :is(thead th,[role="columnheader"]) {
+  border-bottom: var(--ui-table-line) solid var(--color-black);
+}
+:where(table,[role="grid"])[data-table-type] [data-column-type="identifier"],
+:where(table,[role="grid"])[data-table-type] [data-column-type="text"] {text-align:left}
+:where(table,[role="grid"])[data-table-type] [data-column-type="integer"],
+:where(table,[role="grid"])[data-table-type] [data-column-type="decimal"] {text-align:right}
+:where(table,[role="grid"])[data-table-type] [data-column-type="category"],
+:where(table,[role="grid"])[data-table-type] [data-column-type="action"] {text-align:center}
+:where(table,[role="grid"])[data-table-type] :is(td,th,[role="gridcell"],[role="rowheader"]):is([data-ui-role="id"],[data-ui-role="number"]) {font-family:var(--font-mono)}
+:where(table,[role="grid"])[data-table-type] [data-tone="gray"] {color:var(--color-gray)}
+:where(table,[role="grid"])[data-table-type] [data-tone="red"] {color:var(--color-red);font-weight:bold}
+[data-table-type] [data-tone="orange"] {color:var(--color-orange);font-weight:bold}
+[role="grid"]:not(table) {display:table}
+[role="grid"] [role="row"] {display:table-row}
+[role="grid"] :is([role="columnheader"],[role="rowheader"],[role="gridcell"]) {display:table-cell}
+
+[data-table-type="matrix"] {line-height:1.5}
+[data-table-type="matrix"] :is(thead [scope="col"],[role="columnheader"],[data-matrix-cell]) {
+  position:relative;
+  text-align:center;
+  box-sizing:border-box;
+}
+[data-table-type="matrix"] [data-axis-name] {display:block;white-space:nowrap}
+[data-table-type="matrix"] [data-axis-id] {display:block;font-family:var(--font-mono)}
+[data-table-type="matrix"][data-angle="60"] [data-axis-name] {
+  position:absolute;
+  left:50%;
+  bottom:100%;
+  transform-origin:left bottom;
+  transform:rotate(-60deg);
+}
+[data-table-type="matrix"] [data-axis-active] {
+  background:var(--color-yellow);
+  color:var(--color-black);
+}
+[data-table-type="matrix"] [data-axis-active] [data-axis-name] {
+  background:var(--color-yellow);
+  color:var(--color-black);
+}
+[data-table-type="matrix"] [data-axis-guide] {
+  position:absolute;
+  background:var(--color-gray);
+  pointer-events:none;
+  z-index:1;
+}
+[data-table-type="matrix"] [data-axis-guide="row"] {right:100%;top:50%;height:var(--ui-table-line)}
+[data-table-type="matrix"] [data-axis-guide="column"] {bottom:100%;left:50%;width:var(--ui-table-line)}
+[data-table-type="matrix"] [data-matrix-cell][data-column-type="text"] {text-align:left}
+[data-table-type="matrix"] [data-matrix-cell]:is([data-column-type="decimal"],[data-column-type="integer"]) {text-align:right}
+</style>
+<script id="ui-components" type="application/json">{}</script>
+<main><h1>状態遷移表</h1>
+<p>初期状態 <span data-ui-role="id" id="initial"></span>　　– 遷移なし　　? 未記入</p>
+<section><table data-table-type="matrix" data-table-purpose="state-transition" aria-label="状態遷移表"><thead><tr><th scope="col" data-column-type="identifier">現在状態</th><th scope="col" data-column-type="identifier"><span data-axis-name>OPEN</span><span data-axis-id>T01</span></th><th scope="col" data-column-type="identifier"><span data-axis-name>STOP</span><span data-axis-id>T02</span></th><th scope="col" data-column-type="identifier"><span data-axis-name>確認画面を開いて手続きスタート</span><span data-axis-id>T03</span></th></tr></thead><tbody><tr><th scope="row" data-source="S01">S01</th><td data-source="S02">S02</td><td data-source="–">–</td><td data-source="S03">S03</td></tr><tr><th scope="row" data-source="S02">S02</th><td data-source="S03">S03</td><td data-source="S01">S01</td><td data-source="–">–</td></tr><tr><th scope="row" data-source="S03">S03</th><td data-source="S01">S01</td><td data-source="S02">S02</td><td data-source="S02">S02</td></tr></tbody></table></section></main>
+<script>
+// Pass the full unfiltered display strings, including rows on other pages.
+window.TechnicalTable = (() => {
+  const models = new WeakMap();
+  function prepare(table, rules, rows, options={}) {
+    models.get(table)?.controller.abort();
+    const controller=new AbortController(), signal=controller.signal;
+    const matrix=table.dataset.tableType==='matrix';
+    const native=table.localName==='table';
+    const grid=native?[]:[...table.querySelectorAll('[role="row"]')];
+    const heads=native?[...table.tHead.rows[0].cells]:[...grid[0].children];
+    const rendered=native?[...table.tBodies].flatMap(b=>Array.from(b.rows,r=>[...r.cells])):
+      grid.slice(1).map(r=>[...r.children]);
+    const cols = heads.map(h => h.dataset.columnType);
+    for (const row of rendered) {
+      row.forEach((td,i) => {
+        const type = cols[i], state = rules.states[td.dataset.state || 'value'];
+        td.dataset.columnType = type;
+        delete td.dataset.tone;
+        if(td.dataset.uiRole==='number'||td.dataset.uiRole==='id')delete td.dataset.uiRole;
+        if (state?.tone) td.dataset.tone = state.tone;
+        if (rules.columns[type]?.mono && !state?.tone)
+          td.dataset.uiRole = type==='identifier'?'id':'number';
+      });
+    }
+    const model = {rows, widths:null, controller, options};
+    const refresh=matrix?TechnicalMatrix.bind(table,heads,rendered,signal):null;
+    models.set(table,model);
+    function fit() {
+      if(models.get(table)!==model) return;
+      const ctx = document.createElement('canvas').getContext('2d');
+      const names=[];
+      const widths = heads.map((h,i) => {
+        const cells = rendered.map(r=>r[i]).filter(Boolean);
+        const sample = cells.find(c=>!c.dataset.tone);
+        const body = getComputedStyle(table), hd=getComputedStyle(h);
+        const measure = (font,text) => {
+          ctx.font=font.fontWeight+' '+font.fontSize+' '+font.fontFamily;
+          return ctx.measureText(text).width;
+        };
+        const font=sample? getComputedStyle(sample):{
+          fontSize:body.fontSize, fontWeight:body.fontWeight,
+          fontFamily: rules.columns[cols[i]]?.mono?body.getPropertyValue('--font-mono'):body.fontFamily
+        };
+        const values=new Set(rows.map(r=>String(r[i])));
+        let left=0,right=0,max=0;
+        for(const v of values){
+          if(cols[i]==='decimal' && new RegExp(rules.patterns.decimal).test(v)){
+            const j=v.indexOf('.');
+            left=Math.max(left,measure(font,j<0?v:v.slice(0,j)));
+            right=Math.max(right,measure(font,j<0?'':v.slice(j)));
+          }else max=Math.max(max,measure(font,v));
+        }
+        for(const c of cells){
+          if(c.dataset.tone)max=Math.max(max,measure(getComputedStyle(c),c.innerText));
+          if(c.firstElementChild && !c.firstElementChild.hasAttribute('data-axis-guide') && !c.firstElementChild.hasAttribute("data-decimal-spacer"))max=Math.max(max,c.firstElementChild.getBoundingClientRect().width);
+          if(cols[i]==='decimal' && !c.dataset.tone){
+            const v=c.textContent,j=v.indexOf('.');
+            let spacer=c.querySelector('[data-decimal-spacer]');
+            if(!spacer){
+              spacer=document.createElement('span');
+              spacer.dataset.decimalSpacer='';
+              spacer.setAttribute('aria-hidden','true');
+              spacer.style.display='inline-block';
+              c.append(spacer);
+            }
+            spacer.style.width=Math.max(0,right-measure(font,j<0?'':v.slice(j)))+'px';
+          }
+        }
+        const pad=parseFloat(hd.paddingLeft)+parseFloat(hd.paddingRight);
+        const name=matrix&&i?h.querySelector('[data-axis-name]'):null;
+        const id=name?h.querySelector('[data-axis-id]'):null;
+        if(id)id.dataset.uiRole='id';
+        names[i]=Math.ceil((name?measure(getComputedStyle(name),name.textContent):measure(hd,h.textContent))+pad);
+        const label=name?(id?measure(getComputedStyle(id),id.textContent):0):measure(hd,h.textContent);
+        const width=Math.ceil(Math.max(max,left+right,label)+pad);
+        h.style.width=width+'px';
+        return width;
+      });
+      if(matrix){
+        model.widths=TechnicalMatrix.fit(table,heads,widths,names);
+        refresh();
+        return;
+      }
+      table.style.width=widths.reduce((a,b)=>a+b,0)+'px';
+      model.widths=widths;
+    }
+    fit();
+    document.fonts.ready.then(fit);
+    if(matrix){
+      let width=table.parentElement.clientWidth;
+      const resize=new ResizeObserver(()=>{
+        if(width!==table.parentElement.clientWidth){width=table.parentElement.clientWidth;fit()}
+      });
+      resize.observe(table.parentElement);
+      signal.addEventListener('abort',()=>resize.disconnect(),{once:true});
+    }
+    return model;
+  }
+  // Verify the full data set, including pages that have not been rendered.
+  function checkRows(rules,cols,rows,kind="record"){
+    const issues=[], states=new Map(Object.entries(rules.states).filter(([k])=>k!=='value').map(([k,v])=>[kind==="matrix"?(v.matrixLabel??v.label):v.label,[k,v]]));
+    const patterns=cols.map(k=>rules.patterns[k]?new RegExp(rules.patterns[k]):null);
+    if(!cols.length||cols.some(k=>!Object.hasOwn(rules.columns,k)))issues.push({code:'COL',row:0,col:0});
+    rows.forEach((row,i)=>{
+      if(row.length!==cols.length)issues.push({code:'COL',row:i+1,col:0});
+      row.forEach((value,j)=>{
+        const v=String(value??'').trim(),state=states.get(v);
+        let code;
+        if(!v)code='DATA';
+        else if(v===rules.states.missing.matrixLabel || v===rules.states.missing.label)code='FINAL';
+        else if(state){
+          if(!state[1].final)code='FINAL';
+          else if(state[0]==='empty-string'&&!['text','identifier'].includes(cols[j]))code='COL';
+        }else if(patterns[j]&&!patterns[j].test(v))code='COL';
+        if(code)issues.push({code,row:i+1,col:j+1});
+      });
+    });
+    return {canFinalize:issues.length===0,issues};
+  }
+  return {prepare,checkRows,model:t=>models.get(t)};
+})();
+
+// Guide lines terminate at the selected cell. No row/column fills.
+window.TechnicalMatrix = (() => {
+  function bind(root, heads, rows, signal) {
+    const points = new Map();
+    for (const row of rows) row.slice(1).forEach((cell,j)=>{
+      cell.dataset.matrixCell='';
+      if (!cell.hasAttribute('tabindex')) cell.tabIndex=-1;
+      points.set(cell,[row[0],heads[j+1]]);
+    });
+    const cells=[...points.keys()];
+    if(cells.length && !cells.some(c=>c.tabIndex===0)) cells[0].tabIndex=0;
+    let active;
+    function clear(){
+      root.querySelectorAll('[data-axis-guide]').forEach(g=>g.remove());
+      root.querySelectorAll('[data-axis-active]').forEach(e=>delete e.dataset.axisActive);
+      active=null;
+    }
+    signal.addEventListener('abort',clear,{once:true});
+    function show(cell){
+      clear();
+      if(!points.has(cell))return;
+      active=cell;
+      const [row,col]=points.get(cell);
+      for(const e of [row,col,cell]) e.dataset.axisActive='';
+      const b=cell.getBoundingClientRect();
+      function line(axis,dim,length){
+        if(length<=0.5)return;
+        const g=document.createElement('span');
+        g.dataset.axisGuide=axis;
+        g.setAttribute('aria-hidden','true');
+        g.style[dim]=length+'px';
+        cell.append(g);
+      }
+      line('row','width',b.left-row.getBoundingClientRect().right);
+      line('column','height',b.top-col.getBoundingClientRect().bottom);
+    }
+    const point=e=>e.target.closest('[data-matrix-cell]');
+    root.addEventListener('mouseover',e=>show(point(e)),{signal});
+    root.addEventListener('mouseleave',()=>show(document.activeElement?.closest('[data-matrix-cell]')),{signal});
+    root.addEventListener('focusin',e=>show(point(e)),{signal});
+    root.addEventListener('focusout',clear,{signal});
+    root.addEventListener('keydown',e=>{
+      const cell=point(e);
+      if(!cell||e.target!==cell||e.defaultPrevented)return;
+      const offset={ArrowLeft:-1,ArrowRight:1,ArrowUp:1-heads.length,ArrowDown:heads.length-1}[e.key];
+      if(!offset)return;
+      const to=cells[cells.indexOf(cell)+offset];
+      if(!to||(e.key==='ArrowLeft'||e.key==='ArrowRight')&&points.get(cell)[0]!==points.get(to)[0])return;
+      e.preventDefault();
+      cells.forEach(c=>c.tabIndex=c===to?0:-1);
+      to.focus();
+    },{signal});
+    return ()=>{if(active)show(active)};
+  }
+
+  function fit(root,heads,base,names){
+    // Size the data area first. Compare the complete header group with its available width.
+    const maxima=new Map();
+    const group=h=>h.dataset.columnType;
+    heads.slice(1).forEach((h,i)=>maxima.set(group(h),Math.max(maxima.get(group(h))||0,base[i+1])));
+    const widths=heads.map((h,i)=>i?maxima.get(group(h)):base[0]);
+    const required=new Map(maxima);
+    heads.slice(1).forEach((h,i)=>required.set(group(h),Math.max(required.get(group(h)),names[i+1])));
+    const horizontal=heads.map((h,i)=>i?required.get(group(h)):base[0]);
+    const sum=a=>a.reduce((x,y)=>x+y,0);
+    const tilt=sum(horizontal)>root.parentElement.clientWidth && sum(horizontal)>sum(widths);
+    root.dataset.angle=tilt?'60':'0';
+    const final=tilt?widths:horizontal;
+    heads.forEach((h,i)=>h.style.width=final[i]+'px');
+    root.style.width=sum(final)+'px';
+    let rise=0;
+    for(const h of heads.slice(1)){
+      const name=h.querySelector('[data-axis-name]');
+      if(name&&tilt)rise=Math.max(rise,h.getBoundingClientRect().top-name.getBoundingClientRect().top);
+    }
+    root.style.marginTop=Math.ceil(rise)+'px';
+    return final;
+  }
+  return {bind,fit};
+})();
+
+// State-specific checks. Row order never selects the initial state.
+const TransitionTable = {
+  check(spec,kind,rows,triggerIds=[]) {
+    const errors=[],pending=[];
+    const validIds=a=>Array.isArray(a)&&a.length>0&&a.every(id=>typeof id==='string'&&id.trim()===id&&id&&!['?','–','—','未記入','未決定','エラー'].includes(id))&&new Set(a).size===a.length;
+    if(!validIds(spec?.states)||!validIds(spec?.triggers))return {canFinalize:false,errors:['invalid or duplicate axis IDs'],pending};
+    const states=new Set(spec.states), triggers=new Set(spec.triggers), seen=new Set();
+    if(!states.has(spec.initialState))errors.push('unknown or missing initialState');
+    function add(from,event,to){
+      const key=JSON.stringify([from,event]);
+      if(!states.has(from)||!triggers.has(event)||seen.has(key))errors.push('invalid or duplicate transition '+key);
+      seen.add(key);
+      if(['?','未記入','未決定','エラー'].includes(to))pending.push(key);
+      else if(to!=='–'&&!states.has(to))errors.push('unknown destination '+key);
+    }
+    if(kind==='matrix'){
+      if(!validIds(triggerIds)||triggerIds.length!==triggers.size||triggerIds.some(id=>!triggers.has(id)))errors.push('trigger axis mismatch');
+      for(const row of rows){
+        if(row.length!==triggerIds.length+1)errors.push('row length');
+        triggerIds.forEach((event,j)=>add(row[0],event,row[j+1]));
+      }
+    }else if(kind==='record'){
+      for(const row of rows){
+        if(row.length!==3)errors.push('expected from, trigger, to');
+        add(...row);
+      }
+    }else errors.push('unknown table type');
+    if(seen.size!==states.size*triggers.size)errors.push('incomplete state × trigger coverage');
+    return {canFinalize:!errors.length&&!pending.length,errors,pending};
+  }
+};
+
+const rules={"version": "0.2.0", "tableTypes": ["record", "matrix"], "columns": {"text": {"align": "left", "mono": false}, "identifier": {"align": "left", "mono": true}, "integer": {"align": "right", "mono": true}, "decimal": {"align": "right", "mono": true}, "category": {"align": "center", "mono": false}, "action": {"align": "center", "mono": false}}, "states": {"value": {"label": null, "final": true, "tone": null}, "empty-string": {"label": "\"\"", "final": true, "tone": "gray"}, "not-applicable": {"label": "—", "final": true, "tone": "gray"}, "unused": {"label": "未使用", "final": true, "tone": "gray"}, "missing": {"label": "未記入", "matrixLabel": "?", "final": false, "tone": "orange"}, "undecided": {"label": "未決定", "final": false, "tone": "orange"}, "error": {"label": "エラー", "final": false, "tone": "red"}}, "patterns": {"integer": "^[+−-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+|0[xX][0-9a-fA-F]+)$", "decimal": "^[+−-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\\.[0-9]+)?$"}, "tolerancePx": 1, "policy": {"MATRIX": "error", "GUIDE": "error", "TRANSITION": "error", "TYPE": "error", "COL": "error", "ALIGN": "error", "WIDTH": "error", "WRAP": "error", "LINE": "error", "DATA": "error", "FINAL": "error", "EXCESS": "report", "PENDING": "report", "REVIEW": "manual"}};
+const transition={"initialState": "S02", "states": ["S01", "S02", "S03"], "triggers": ["T01", "T02", "T03"]};
+const rows=[["S01", "S02", "–", "S03"], ["S02", "S03", "S01", "–"], ["S03", "S01", "S02", "S02"]];
+const root=document.querySelector('[data-table-type]');
+document.getElementById('initial').textContent=transition.initialState;
+root.dataset.initialState=transition.initialState;
+TechnicalTable.prepare(root,rules,rows,{transition});
+</script></html>

@@ -1,0 +1,18 @@
+:root {
+  --color-white: #FFFFFF;
+  --color-black: #1A202C;
+  --color-gray: #737373;
+  --color-yellow: #F5C400;
+  --color-orange: #C04E00;
+  --color-red: #C62828;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-32: 32px;
+  --font-body: "Noto Sans JP", sans-serif;
+  --font-mono: "Noto Sans Mono", monospace;
+  --font-size-small: 12px;
+  --font-size-medium: 14px;
+  --font-size-large: 20px;
+}

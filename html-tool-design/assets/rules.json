@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "0.1.0",
+  "designedAt": "2026-12-14",
+  "designBaseline": "GPT-6",
+  "status": "experimental",
+  "tokens": {
+    "sizes": [
+      "--font-size-small",
+      "--font-size-medium",
+      "--font-size-large"
+    ],
+    "allowLocalPrefixes": [
+      "--ui-"
+    ],
+    "lightFonts": {
+      "--font-body": "system-ui, sans-serif",
+      "--font-mono": "monospace"
+    },
+    "groups": {
+      "spacing": "--space-",
+      "palette": "--color-"
+    }
+  },
+  "selectors": {
+    "controls": "button,input:not([type=hidden]),select,textarea,[role=button],[role=tab],[data-ui-type],a[href],[role=link],[role=switch],[role=checkbox],[role=radio],[role=menuitem],[role=combobox],[contenteditable=true]",
+    "mono": "[data-ui-role=number],[data-ui-role=count],[data-ui-role=id],[data-ui-role=code],[data-ui-role=address],code,pre,input[type=number]"
+  },
+  "checks": [
+    {
+      "id": "FILE",
+      "check": "offline",
+      "severity": "error",
+      "title": "単体HTML・SVGの外部資源参照",
+      "method": "both"
+    },
+    {
+      "id": "TOKEN",
+      "check": "definitions",
+      "severity": "error",
+      "title": "正本の定義と変数参照",
+      "method": "static"
+    },
+    {
+      "id": "SPACE",
+      "check": "spacing",
+      "severity": "error",
+      "title": "余白の正規変数限定",
+      "method": "static"
+    },
+    {
+      "id": "COLOR",
+      "check": "palette",
+      "severity": "error",
+      "title": "パレット固定・派生色禁止",
+      "method": "both"
+    },
+    {
+      "id": "FONT",
+      "check": "typography",
+      "severity": "error",
+      "title": "書体・文字サイズ・等幅指定",
+      "method": "both"
+    },
+    {
+      "id": "DIM",
+      "check": "dimensions",
+      "severity": "error",
+      "title": "操作寸法・線幅・角丸の直接指定禁止",
+      "method": "static"
+    },
+    {
+      "id": "TYPE",
+      "check": "components",
+      "severity": "error",
+      "title": "種別と意味の定義",
+      "method": "both"
+    },
+    {
+      "id": "BOX",
+      "check": "equalSize",
+      "severity": "error",
+      "title": "同一種別内の実寸統一",
+      "method": "browser"
+    },
+    {
+      "id": "VIEW",
+      "check": "viewport",
+      "severity": "error",
+      "title": "全体スクロールと操作部品のはみ出し",
+      "method": "browser"
+    },
+    {
+      "id": "SVG-BOUNDS",
+      "check": "svgBounds",
+      "severity": "error",
+      "title": "SVG描画領域からのはみ出し",
+      "method": "browser"
+    },
+    {
+      "id": "SVG-OVERLAP",
+      "check": "svgOverlap",
+      "severity": "warning",
+      "title": "SVG文字矩形の重なり",
+      "method": "browser"
+    },
+    {
+      "id": "USAGE",
+      "check": "inventory",
+      "severity": "report",
+      "title": "種別別の使用数・寸法・未使用・単発",
+      "method": "browser"
+    },
+    {
+      "id": "STABLE",
+      "check": "manual",
+      "severity": "manual",
+      "title": "共通操作の位置・寸法・順序の維持",
+      "method": "review"
+    },
+    {
+      "id": "CONTRAST",
+      "check": "discretion",
+      "severity": "manual",
+      "title": "配色と読みやすさはAI裁量",
+      "method": "ai"
+    }
+  ],
+  "spacing": {
+    "properties": [
+      "padding",
+      "margin",
+      "gap",
+      "row-gap",
+      "column-gap",
+      "grid-gap",
+      "grid-row-gap",
+      "grid-column-gap"
+    ],
+    "zero": true,
+    "autoMargin": true
+  },
+  "colors": {
+    "keywords": [
+      "transparent",
+      "currentcolor",
+      "inherit",
+      "none"
+    ],
+    "allowDerived": false
+  },
+  "dimensions": {
+    "properties": [
+      "width",
+      "height",
+      "min-width",
+      "min-height",
+      "max-width",
+      "max-height",
+      "inline-size",
+      "block-size",
+      "min-inline-size",
+      "min-block-size",
+      "max-inline-size",
+      "max-block-size"
+    ],
+    "free": [
+      "auto",
+      "100%",
+      "fit-content",
+      "min-content",
+      "max-content",
+      "none",
+      "initial",
+      "inherit",
+      "stretch"
+    ]
+  },
+  "runtime": {
+    "additionalViewport": [
+      1440,
+      900
+    ],
+    "tolerancePx": 0.5
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="ui-mode" content="light">
+<meta name="ui-rules-version" content="0.1.0">
+<meta name="ui-min-width" content="640">
+<meta name="ui-min-height" content="480">
+<title>操作例</title>
+<style id="design-tokens">:root {
+  --color-white: #FFFFFF;
+  --color-black: #1A202C;
+  --color-gray: #737373;
+  --color-yellow: #F5C400;
+  --color-orange: #C04E00;
+  --color-red: #C62828;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-32: 32px;
+  --font-body: system-ui, sans-serif;
+  --font-mono: monospace;
+  --font-size-small: 12px;
+  --font-size-medium: 14px;
+  --font-size-large: 20px;
+  --ui-action-width: 96px;
+  --ui-action-height: 40px;
+  --ui-line: 1px;
+}
+</style>
+<style id="tool-style">
+body {margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+body,button {font-family:var(--font-body);font-size:var(--font-size-medium);color:var(--color-black);background:var(--color-white)}
+header {display:flex;gap:var(--space-8);padding:var(--space-16)}
+main {overflow:auto;padding:var(--space-16)}
+[data-ui-role="count"] {font-family:var(--font-mono)}
+[data-ui-type="action"] {width:var(--ui-action-width);height:var(--ui-action-height);border:var(--ui-line) solid var(--color-black);border-radius:0}
+button:hover {background:var(--color-yellow)}
+</style>
+<script type="application/json" id="ui-components">{"action":{"description":"表示の切替"}}</script>
+<header><button data-ui-type="action">一覧</button><button data-ui-type="action">詳細</button></header>
+<main>件数 <span data-ui-role="count">514</span></main>
+</html>

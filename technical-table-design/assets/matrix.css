@@ -1,0 +1,33 @@
+[data-table-type="matrix"] {line-height:1.5}
+[data-table-type="matrix"] :is(thead [scope="col"],[role="columnheader"],[data-matrix-cell]) {
+  position:relative;
+  text-align:center;
+  box-sizing:border-box;
+}
+[data-table-type="matrix"] [data-axis-name] {display:block;white-space:nowrap}
+[data-table-type="matrix"] [data-axis-id] {display:block;font-family:var(--font-mono)}
+[data-table-type="matrix"][data-angle="60"] [data-axis-name] {
+  position:absolute;
+  left:50%;
+  bottom:100%;
+  transform-origin:left bottom;
+  transform:rotate(-60deg);
+}
+[data-table-type="matrix"] [data-axis-active] {
+  background:var(--color-yellow);
+  color:var(--color-black);
+}
+[data-table-type="matrix"] [data-axis-active] [data-axis-name] {
+  background:var(--color-yellow);
+  color:var(--color-black);
+}
+[data-table-type="matrix"] [data-axis-guide] {
+  position:absolute;
+  background:var(--color-gray);
+  pointer-events:none;
+  z-index:1;
+}
+[data-table-type="matrix"] [data-axis-guide="row"] {right:100%;top:50%;height:var(--ui-table-line)}
+[data-table-type="matrix"] [data-axis-guide="column"] {bottom:100%;left:50%;width:var(--ui-table-line)}
+[data-table-type="matrix"] [data-matrix-cell][data-column-type="text"] {text-align:left}
+[data-table-type="matrix"] [data-matrix-cell]:is([data-column-type="decimal"],[data-column-type="integer"]) {text-align:right}

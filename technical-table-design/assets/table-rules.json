@@ -1,0 +1,89 @@
+{
+  "version": "0.2.0",
+  "tableTypes": ["record", "matrix"],
+  "columns": {
+    "text": {
+      "align": "left",
+      "mono": false
+    },
+    "identifier": {
+      "align": "left",
+      "mono": true
+    },
+    "integer": {
+      "align": "right",
+      "mono": true
+    },
+    "decimal": {
+      "align": "right",
+      "mono": true
+    },
+    "category": {
+      "align": "center",
+      "mono": false
+    },
+    "action": {
+      "align": "center",
+      "mono": false
+    }
+  },
+  "states": {
+    "value": {
+      "label": null,
+      "final": true,
+      "tone": null
+    },
+    "empty-string": {
+      "label": "\"\"",
+      "final": true,
+      "tone": "gray"
+    },
+    "not-applicable": {
+      "label": "—",
+      "final": true,
+      "tone": "gray"
+    },
+    "unused": {
+      "label": "未使用",
+      "final": true,
+      "tone": "gray"
+    },
+    "missing": {
+      "label": "未記入",
+      "matrixLabel": "?",
+      "final": false,
+      "tone": "orange"
+    },
+    "undecided": {
+      "label": "未決定",
+      "final": false,
+      "tone": "orange"
+    },
+    "error": {
+      "label": "エラー",
+      "final": false,
+      "tone": "red"
+    }
+  },
+  "patterns": {
+    "integer": "^[+−-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+|0[xX][0-9a-fA-F]+)$",
+    "decimal": "^[+−-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\\.[0-9]+)?$"
+  },
+  "tolerancePx": 1,
+  "policy": {
+    "MATRIX": "error",
+    "GUIDE": "error",
+    "TRANSITION": "error",
+    "TYPE": "error",
+    "COL": "error",
+    "ALIGN": "error",
+    "WIDTH": "error",
+    "WRAP": "error",
+    "LINE": "error",
+    "DATA": "error",
+    "FINAL": "error",
+    "EXCESS": "report",
+    "PENDING": "report",
+    "REVIEW": "manual"
+  }
+}

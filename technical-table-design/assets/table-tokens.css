@@ -1,0 +1,27 @@
+:where(table,[role="grid"])[data-table-type] {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  table-layout: auto;
+}
+:where(table,[role="grid"])[data-table-type] :is(th,td,[role="columnheader"],[role="rowheader"],[role="gridcell"]) {
+  padding: var(--space-8);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+:where(table,[role="grid"])[data-table-type] :is(thead th,[role="columnheader"]) {
+  border-bottom: var(--ui-table-line) solid var(--color-black);
+}
+:where(table,[role="grid"])[data-table-type] [data-column-type="identifier"],
+:where(table,[role="grid"])[data-table-type] [data-column-type="text"] {text-align:left}
+:where(table,[role="grid"])[data-table-type] [data-column-type="integer"],
+:where(table,[role="grid"])[data-table-type] [data-column-type="decimal"] {text-align:right}
+:where(table,[role="grid"])[data-table-type] [data-column-type="category"],
+:where(table,[role="grid"])[data-table-type] [data-column-type="action"] {text-align:center}
+:where(table,[role="grid"])[data-table-type] :is(td,th,[role="gridcell"],[role="rowheader"]):is([data-ui-role="id"],[data-ui-role="number"]) {font-family:var(--font-mono)}
+:where(table,[role="grid"])[data-table-type] [data-tone="gray"] {color:var(--color-gray)}
+:where(table,[role="grid"])[data-table-type] [data-tone="red"] {color:var(--color-red);font-weight:bold}
+[data-table-type] [data-tone="orange"] {color:var(--color-orange);font-weight:bold}
+[role="grid"]:not(table) {display:table}
+[role="grid"] [role="row"] {display:table-row}
+[role="grid"] :is([role="columnheader"],[role="rowheader"],[role="gridcell"]) {display:table-cell}
